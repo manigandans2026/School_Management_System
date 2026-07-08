@@ -1,0 +1,691 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zen4Tech Solution | College Partnership</title>
+    <meta
+      name="description"
+      content="Partner with Zen4Tech Solution for industry internship, campus training, workshops, and placement readiness programs."
+    />
+    <script src="vendor/tailwindcss.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#152033",
+              steel: "#526176",
+              mint: "#3dbb8f",
+              coral: "#f16d5b",
+              saffron: "#f4b04f",
+              cloud: "#f6f8fb"
+            },
+            boxShadow: {
+              lift: "0 22px 70px rgba(21, 32, 51, 0.14)"
+            }
+          }
+        }
+      };
+    </script>
+    <script src="vendor/react.production.min.js"></script>
+    <script src="vendor/react-dom.production.min.js"></script>
+    <script src="vendor/babel.min.js"></script>
+    <script src="vendor/framer-motion.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
+    <script src="vendor/lucide.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: #152033;
+        background: #f6f8fb;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .mesh {
+        background:
+          radial-gradient(circle at 20% 12%, rgba(61, 187, 143, 0.22), transparent 28%),
+          radial-gradient(circle at 78% 18%, rgba(241, 109, 91, 0.18), transparent 25%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(237, 244, 247, 0.92));
+      }
+
+      .hero-photo {
+        background-image:
+          linear-gradient(180deg, rgba(21, 32, 51, 0.12), rgba(21, 32, 51, 0.62)),
+          url("vendor/campus-training.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .section-pad {
+        padding: 5rem 1rem;
+      }
+
+      @media (min-width: 768px) {
+        .section-pad {
+          padding: 6.5rem 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const ArrowRight = "arrow-right";
+      const Award = "award";
+      const BookOpen = "book-open";
+      const BriefcaseBusiness = "briefcase-business";
+      const Building2 = "building-2";
+      const CalendarDays = "calendar-days";
+      const Check = "check";
+      const ChevronRight = "chevron-right";
+      const ClipboardCheck = "clipboard-check";
+      const Code2 = "code-2";
+      const DatabaseZap = "database-zap";
+      const Download = "download";
+      const GraduationCap = "graduation-cap";
+      const Handshake = "handshake";
+      const Laptop = "laptop";
+      const Layers3 = "layers-3";
+      const Mail = "mail";
+      const MapPin = "map-pin";
+      const Menu = "menu";
+      const MessageSquare = "message-square";
+      const Phone = "phone";
+      const Rocket = "rocket";
+      const Send = "send";
+      const Sparkles = "sparkles";
+      const Trophy = "trophy";
+      const Users = "users";
+      const X = "x";
+
+      const framer = window.Motion || window.FramerMotion || {};
+      const motion = framer.motion || {
+        div: "div",
+        section: "section",
+        h1: "h1",
+        p: "p",
+        a: "a"
+      };
+
+      const Icon = ({ icon, className = "h-5 w-5", ...props }) => <i data-lucide={icon} className={className} {...props}></i>;
+
+      const navItems = ["Program", "Domains", "Structure", "Benefits", "FAQ", "Enquiry"];
+
+      const partnerBenefits = [
+        ["Industry-Oriented Curriculum", "Designed around current technology trends and employer expectations.", BookOpen],
+        ["Hands-on Live Projects", "Students build real-world projects using modern tools and delivery practices.", Laptop],
+        ["Experienced Mentors", "Learning is led by industry professionals with practical project experience.", Users],
+        ["Flexible Delivery", "Programs are available in online, offline, and hybrid delivery models.", Layers3],
+        ["Industry Certification", "Internship completion and project completion certificates for eligible students.", Award],
+        ["Career Development", "Resume building, LinkedIn optimization, mock interviews, and career guidance.", BriefcaseBusiness]
+      ];
+
+      const domains = [
+        ["Software Development", ["Java Full Stack Development", "Python Full Stack Development"], Code2],
+        ["Data & Artificial Intelligence", ["Data Science", "AI & Machine Learning Engineering"], DatabaseZap],
+        ["Enterprise Technologies", ["SAP FICO"], Building2],
+        ["Emerging Technologies", ["Game Development"], Rocket]
+      ];
+
+      const timeline = [
+        ["Week 1", "Orientation, Technology Foundation, Tool Setup"],
+        ["Week 2", "Domain-Specific Learning"],
+        ["Week 3-4", "Core Technical Training & Assignments"],
+        ["Week 5-6", "Live Industry Project Development"],
+        ["Week 7", "Project Deployment & Portfolio Building"],
+        ["Week 8", "Interview Preparation & Certification"]
+      ];
+
+      const studentReceives = [
+        "Industry-Oriented Technical Training",
+        "Hands-on Practical Sessions",
+        "Live Industry Project",
+        "Weekly Mentor Guidance",
+        "Internship Completion Certificate",
+        "Project Completion Certificate",
+        "Resume Building Workshop",
+        "LinkedIn Profile Optimization",
+        "Mock Technical Interviews",
+        "Career Guidance",
+        "Placement Assistance",
+        "Letter of Recommendation for Outstanding Performers"
+      ];
+
+      const collegeBenefits = [
+        "Improve student employability",
+        "Enhance practical technical skills",
+        "Provide industry exposure",
+        "Offer structured internship programs",
+        "Receive student performance reports",
+        "Strengthen Industry-Academia collaboration",
+        "Conduct workshops and technical seminars",
+        "Organize campus training programs"
+      ];
+
+      const applyList = [
+        "BE / B.Tech",
+        "ME / M.Tech",
+        "BCA",
+        "MCA",
+        "B.Sc Computer Science",
+        "B.Sc Information Technology",
+        "Diploma (Computer Science / IT)",
+        "Final Year Students",
+        "Fresh Graduates"
+      ];
+
+      const models = [
+        ["Campus Internship Program", "Conduct structured internship programs for your students.", GraduationCap],
+        ["Campus Training", "Technology-focused training before placements.", Laptop],
+        ["Technical Workshops", "One-day and multi-day workshops on emerging technologies.", CalendarDays],
+        ["Faculty Development Program", "Upskill faculty members with current technologies.", Users],
+        ["Placement Readiness Program", "Technical and soft-skill preparation for campus placements.", ClipboardCheck]
+      ];
+
+      const chooseReasons = [
+        "Experienced Technical Mentors",
+        "Industry-Focused Curriculum",
+        "Practical Learning Approach",
+        "Real-Time Project Experience",
+        "Flexible Training Models",
+        "Continuous Student Assessment",
+        "Professional Documentation",
+        "Corporate Learning Environment"
+      ];
+
+      const faqs = [
+        ["Is the internship online or offline?", "We offer Online, Offline, and Hybrid learning models."],
+        ["Will students receive certificates?", "Yes. Students who successfully complete the program receive an Internship Completion Certificate and a Project Completion Certificate."],
+        ["Can colleges customize the program?", "Yes. Training duration, technology stack, and batch schedules can be customized to meet institutional requirements."],
+        ["Is placement guaranteed?", "No. We provide career guidance and placement assistance where opportunities exist, but employment depends on student performance, interview outcomes, and hiring requirements."]
+      ];
+
+      function Header() {
+        const [open, setOpen] = React.useState(false);
+        return (
+          <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/86 backdrop-blur-xl">
+            <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+              <a href="#top" className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-ink text-white">
+                  <Icon icon={Sparkles} className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-base font-bold leading-tight">Zen4Tech Solution</span>
+                  <span className="block text-xs font-medium text-steel">College Partnerships</span>
+                </span>
+              </a>
+              <div className="hidden items-center gap-1 lg:flex">
+                {navItems.map((item) => (
+                  <a key={item} href={`#${item.toLowerCase()}`} className="rounded-md px-3 py-2 text-sm font-semibold text-steel transition hover:bg-cloud hover:text-ink">
+                    {item}
+                  </a>
+                ))}
+              </div>
+              <a href="#enquiry" className="hidden items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-coral lg:flex">
+                Become a Partner <Icon icon={ArrowRight} className="h-4 w-4" />
+              </a>
+              <button className="grid h-10 w-10 place-items-center rounded-md border border-slate-200 lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+                <Icon icon={open ? X : Menu} />
+              </button>
+            </nav>
+            {open && (
+              <div className="border-t border-slate-100 bg-white px-4 py-4 lg:hidden">
+                <div className="mx-auto grid max-w-7xl gap-2">
+                  {navItems.map((item) => (
+                    <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-sm font-semibold text-steel hover:bg-cloud">
+                      {item}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </header>
+        );
+      }
+
+      function SectionTitle({ eyebrow, title, copy, centered = false }) {
+        return (
+          <div className={centered ? "mx-auto mb-12 max-w-3xl text-center" : "mb-10 max-w-3xl"}>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-coral">{eyebrow}</p>
+            <h2 className="text-3xl font-black text-ink md:text-5xl">{title}</h2>
+            {copy && <p className="mt-5 text-base leading-8 text-steel md:text-lg">{copy}</p>}
+          </div>
+        );
+      }
+
+      function CheckItem({ children }) {
+        return (
+          <li className="flex items-start gap-3">
+            <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded bg-mint text-white">
+              <Icon icon={Check} className="h-3.5 w-3.5" />
+            </span>
+            <span>{children}</span>
+          </li>
+        );
+      }
+
+      function Hero() {
+        return (
+          <section id="top" className="mesh pt-24">
+            <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-7xl items-center gap-10 px-4 pb-12 md:px-8 lg:grid-cols-[1.02fr_0.98fr]">
+              <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+                <p className="mb-5 inline-flex items-center gap-2 rounded-md border border-mint/30 bg-white/80 px-3 py-2 text-sm font-bold text-ink shadow-sm">
+                  <Icon icon={Handshake} className="h-4 w-4 text-mint" /> Industry Internship & Campus Training Programs
+                </p>
+                <h1 className="max-w-5xl text-4xl font-black leading-[1.05] text-ink md:text-6xl lg:text-7xl">
+                  Transform Students into Industry-Ready Professionals
+                </h1>
+                <p className="mt-6 max-w-2xl text-lg leading-8 text-steel md:text-xl">
+                  Partner with Zen4Tech Solution to provide your students with practical, project-based internship programs in today's most in-demand technologies.
+                </p>
+                <ul className="mt-8 grid gap-3 text-base font-semibold text-ink sm:grid-cols-2">
+                  <CheckItem>Live Industry Projects</CheckItem>
+                  <CheckItem>Expert Mentorship</CheckItem>
+                  <CheckItem>Internship & Project Certificates</CheckItem>
+                  <CheckItem>Career Guidance & Placement Assistance</CheckItem>
+                </ul>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                  <a href="#enquiry" className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-4 text-sm font-black text-white shadow-lift transition hover:bg-coral">
+                    Become a Partner College <Icon icon={ArrowRight} className="h-4 w-4" />
+                  </a>
+                  <a href="#brochure" className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-4 text-sm font-black text-ink transition hover:border-mint hover:text-mint">
+                    <Icon icon={Download} className="h-4 w-4" /> Download Brochure
+                  </a>
+                </div>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.1 }} className="relative">
+                <div className="hero-photo min-h-[420px] overflow-hidden rounded-lg shadow-lift md:min-h-[560px]">
+                  <div className="flex h-full min-h-[420px] flex-col justify-end p-6 text-white md:min-h-[560px] md:p-8">
+                    <div className="max-w-sm rounded-md bg-white/14 p-5 backdrop-blur-md">
+                      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/80">8 Week Model</p>
+                      <p className="mt-2 text-3xl font-black">Training, Projects, Portfolio, Certification</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute -bottom-7 left-6 right-6 grid grid-cols-3 overflow-hidden rounded-lg bg-white shadow-lift">
+                  {["Online", "Offline", "Hybrid"].map((mode) => (
+                    <div key={mode} className="border-r border-slate-100 px-3 py-4 text-center last:border-r-0">
+                      <p className="text-sm font-black text-ink">{mode}</p>
+                      <p className="mt-1 text-xs font-semibold text-steel">Delivery</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </section>
+        );
+      }
+
+      function Program() {
+        return (
+          <section id="program" className="section-pad bg-white">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <SectionTitle
+                eyebrow="About the program"
+                title="Bridge the Gap Between Campus and Industry"
+                copy="The Zen4Tech Solution Industry Internship Program helps colleges equip students with practical technical skills through structured training, live projects, and mentor-led learning."
+              />
+              <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr]">
+                <div className="space-y-6 text-lg leading-9 text-steel">
+                  <p>
+                    Our programs align with current industry requirements, enabling students to gain real-world experience beyond classroom education.
+                  </p>
+                  <p>
+                    Whether conducted online, offline, or in a hybrid format, students gain hands-on exposure to professional software development practices and prepare for successful careers in the IT industry.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                  {["Structured training", "Live project delivery", "Mentor-led learning"].map((item, index) => (
+                    <div key={item} className="reveal rounded-lg border border-slate-200 bg-cloud p-5">
+                      <p className="text-4xl font-black text-coral">0{index + 1}</p>
+                      <p className="mt-2 font-bold text-ink">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function WhyPartner() {
+        return (
+          <section className="section-pad bg-cloud">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <SectionTitle eyebrow="Why partner with Zen4Tech?" title="A practical program built for measurable student outcomes" centered />
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {partnerBenefits.map(([title, text, icon]) => (
+                  <article key={title} className="reveal rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg bg-mint/12 text-mint">
+                      <Icon icon={icon} />
+                    </div>
+                    <h3 className="text-xl font-black text-ink">{title}</h3>
+                    <p className="mt-3 leading-7 text-steel">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Domains() {
+        return (
+          <section id="domains" className="section-pad bg-white">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <SectionTitle eyebrow="Internship domains" title="High-demand tracks for career-ready students" centered />
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                {domains.map(([category, items, icon]) => (
+                  <article key={category} className="reveal rounded-lg border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-lift">
+                    <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg bg-saffron/18 text-ink">
+                      <Icon icon={icon} />
+                    </div>
+                    <h3 className="text-xl font-black">{category}</h3>
+                    <ul className="mt-5 space-y-3 text-steel">
+                      {items.map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <Icon icon={ChevronRight} className="h-4 w-4 text-coral" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Structure() {
+        return (
+          <section id="structure" className="section-pad bg-ink text-white">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <SectionTitle eyebrow="Internship structure" title="An 8-week path from setup to certification" centered />
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {timeline.map(([week, text]) => (
+                  <article key={week} className="reveal rounded-lg border border-white/12 bg-white/8 p-6">
+                    <p className="text-sm font-black uppercase tracking-[0.16em] text-mint">{week}</p>
+                    <h3 className="mt-4 text-xl font-black leading-snug">{text}</h3>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Benefits() {
+        return (
+          <section id="benefits" className="section-pad bg-white">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-2">
+              <div>
+                <SectionTitle eyebrow="What students receive" title="Everything students need to build confidence" />
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {studentReceives.map((item) => (
+                    <CheckItem key={item}>{item}</CheckItem>
+                  ))}
+                </ul>
+                <p className="mt-5 text-sm font-semibold text-steel">Placement Assistance is subject to opportunities and performance.</p>
+              </div>
+              <div className="rounded-lg bg-cloud p-6 md:p-8">
+                <SectionTitle eyebrow="Benefits for colleges" title="A stronger industry-academia bridge" />
+                <ul className="grid gap-3">
+                  {collegeBenefits.map((item) => (
+                    <CheckItem key={item}>{item}</CheckItem>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Opportunities() {
+        return (
+          <section className="section-pad bg-cloud">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+                <SectionTitle eyebrow="Career opportunities" title="High-performing students can be considered for next-step opportunities" />
+                <div className="grid gap-4 md:grid-cols-2">
+                  {["Internship opportunities at Zen4Tech Solution", "Employment opportunities at Zen4Tech Solution", "Referrals to client and partner companies", "Recommendation Letters", "Advanced project participation"].map((item) => (
+                    <article key={item} className="reveal rounded-lg bg-white p-5 shadow-sm">
+                      <Icon icon={Trophy} className="mb-4 h-6 w-6 text-saffron" />
+                      <p className="font-bold text-ink">{item}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-8 rounded-lg border border-coral/20 bg-white p-5 text-sm font-semibold leading-7 text-steel">
+                Employment and referrals are based on individual performance, interview outcomes, business needs, and client requirements. Participation in the internship does not guarantee placement.
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      function ApplyAndModels() {
+        return (
+          <section className="section-pad bg-white">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-[0.75fr_1.25fr]">
+              <div>
+                <SectionTitle eyebrow="Who can apply?" title="Suitable for students across technical programs" />
+                <ul className="grid gap-3">
+                  {applyList.map((item) => (
+                    <CheckItem key={item}>{item}</CheckItem>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <SectionTitle eyebrow="Partnership models" title="Choose the collaboration format that fits your institution" />
+                <div className="grid gap-4 md:grid-cols-2">
+                  {models.map(([title, text, icon]) => (
+                    <article key={title} className="reveal rounded-lg border border-slate-200 p-5">
+                      <Icon icon={icon} className="mb-4 h-6 w-6 text-mint" />
+                      <h3 className="font-black">{title}</h3>
+                      <p className="mt-2 leading-7 text-steel">{text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function ChooseZen() {
+        return (
+          <section className="section-pad bg-ink text-white">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <SectionTitle eyebrow="Why colleges choose Zen4Tech" title="Practical, documented, and mentor-led from start to finish" centered />
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {chooseReasons.map((item) => (
+                  <div key={item} className="reveal rounded-lg bg-white/8 p-5 font-bold">
+                    <Icon icon={Check} className="mb-4 h-5 w-5 text-mint" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function FAQ() {
+        return (
+          <section id="faq" className="section-pad bg-white">
+            <div className="mx-auto max-w-4xl px-4 md:px-8">
+              <SectionTitle eyebrow="Frequently asked questions" title="Clear answers for partnership discussions" centered />
+              <div className="space-y-4">
+                {faqs.map(([question, answer]) => (
+                  <details key={question} className="rounded-lg border border-slate-200 bg-cloud p-5">
+                    <summary className="cursor-pointer text-lg font-black text-ink">{question}</summary>
+                    <p className="mt-4 leading-7 text-steel">{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Enquiry() {
+        return (
+          <section id="enquiry" className="section-pad bg-cloud">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-8 lg:grid-cols-[0.85fr_1.15fr]">
+              <div>
+                <SectionTitle
+                  eyebrow="Become our academic partner"
+                  title="Let's work together to prepare students for successful careers in technology."
+                  copy="Whether you are looking for internship programs, campus training, workshops, or industry collaboration, Zen4Tech Solution is ready to partner with your institution."
+                />
+                <div className="rounded-lg bg-white p-6 shadow-sm">
+                  <p className="font-black">Contact Details</p>
+                  <div className="mt-5 space-y-4 text-steel">
+                    <p className="flex items-center gap-3"><Icon icon={MapPin} className="h-5 w-5 text-coral" /> Bengaluru, Karnataka</p>
+                    <p className="flex items-center gap-3"><Icon icon={Mail} className="h-5 w-5 text-coral" /> info@zen4techsolutions.com</p>
+                    <p className="flex items-center gap-3"><Icon icon={Phone} className="h-5 w-5 text-coral" /> www.zen4techsolutions.com</p>
+                  </div>
+                </div>
+              </div>
+              <form className="rounded-lg bg-white p-5 shadow-lift md:p-8">
+                <h3 className="mb-6 text-2xl font-black">College Partnership Enquiry</h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {["College Name", "Contact Person", "Designation", "Email Address", "Phone Number", "City & State", "Number of Students", "Preferred Technology", "Preferred Duration"].map((label) => (
+                    <label key={label} className="grid gap-2 text-sm font-bold text-ink">
+                      {label}
+                      <input type={label === "Email Address" ? "email" : "text"} className="h-12 rounded-md border border-slate-200 px-4 font-medium outline-none transition focus:border-mint focus:ring-4 focus:ring-mint/10" />
+                    </label>
+                  ))}
+                  <fieldset className="grid gap-2 md:col-span-2">
+                    <legend className="text-sm font-bold text-ink">Preferred Training Mode</legend>
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      {["Online", "Offline", "Hybrid"].map((mode) => (
+                        <label key={mode} className="flex cursor-pointer items-center gap-3 rounded-md border border-slate-200 px-4 py-3 font-bold">
+                          <input name="mode" type="radio" className="h-4 w-4 accent-mint" /> {mode}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <label className="grid gap-2 text-sm font-bold text-ink md:col-span-2">
+                    Message
+                    <textarea rows="5" className="rounded-md border border-slate-200 p-4 font-medium outline-none transition focus:border-mint focus:ring-4 focus:ring-mint/10"></textarea>
+                  </label>
+                </div>
+                <button type="submit" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-coral px-6 py-4 text-sm font-black text-white transition hover:bg-ink sm:w-auto">
+                  Request Partnership <Icon icon={Send} className="h-4 w-4" />
+                </button>
+              </form>
+            </div>
+          </section>
+        );
+      }
+
+      function FinalCTA() {
+        return (
+          <section id="brochure" className="bg-white px-4 py-14 md:px-8">
+            <div className="mx-auto max-w-7xl rounded-lg bg-ink p-8 text-white shadow-lift md:p-12">
+              <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div>
+                  <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-mint">Ready to Empower Your Students?</p>
+                  <h2 className="text-3xl font-black md:text-5xl">Partner with Zen4Tech Solution</h2>
+                  <p className="mt-5 max-w-3xl text-lg leading-8 text-white/78">
+                    Deliver industry-relevant internship programs and help students become career-ready through practical learning and real-world project experience.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                  <a href="#enquiry" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-4 text-sm font-black text-ink">
+                    <Icon icon={CalendarDays} className="h-4 w-4" /> Schedule a Meeting
+                  </a>
+                  <a href="#top" className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-5 py-4 text-sm font-black">
+                    <Icon icon={Download} className="h-4 w-4" /> Download College Brochure
+                  </a>
+                  <a href="mailto:info@zen4techsolutions.com" className="inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-5 py-4 text-sm font-black">
+                    <Icon icon={MessageSquare} className="h-4 w-4" /> Contact Our Team
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      function Footer() {
+        return (
+          <footer className="border-t border-slate-200 bg-white px-4 py-10 md:px-8">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="text-2xl font-black">Zen4Tech Solution</p>
+                <p className="mt-2 font-semibold text-steel">Build with AI. Launch with Zen4Tech.</p>
+              </div>
+              <div className="grid gap-2 text-sm font-semibold text-steel md:text-right">
+                <p>Bengaluru, Karnataka</p>
+                <p>info@zen4techsolutions.com</p>
+                <p>www.zen4techsolutions.com</p>
+              </div>
+            </div>
+          </footer>
+        );
+      }
+
+      function App() {
+        React.useEffect(() => {
+          if (window.lucide) window.lucide.createIcons();
+          if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray(".reveal").forEach((element) => {
+              gsap.fromTo(
+                element,
+                { opacity: 0, y: 28 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.7,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: element,
+                    start: "top 86%",
+                    once: true
+                  }
+                }
+              );
+            });
+          }
+        }, []);
+
+        return (
+          <>
+            <Header />
+            <main>
+              <Hero />
+              <Program />
+              <WhyPartner />
+              <Domains />
+              <Structure />
+              <Benefits />
+              <Opportunities />
+              <ApplyAndModels />
+              <ChooseZen />
+              <FAQ />
+              <Enquiry />
+              <FinalCTA />
+            </main>
+            <Footer />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
+
+
+
+
+
