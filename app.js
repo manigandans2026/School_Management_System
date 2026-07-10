@@ -3,7 +3,7 @@
 // Default Initial Mock Database
 const initialDB = {
     settings: {
-        schoolName: "Apex International School",
+        schoolName: "Welcome to the School Management Portal",
         schoolLogo: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=100&auto=format&fit=crop&q=60",
         academicYear: "2026-2027",
         adminPass: "admin123",
@@ -82,6 +82,13 @@ if (!db || !db.principal) {
     db = initialDB;
     localStorage.setItem("school_db", JSON.stringify(db));
 }
+
+// Force update school name if it still has the old value
+if (db.settings && db.settings.schoolName === "Apex International School") {
+    db.settings.schoolName = "Welcome to the School Management Portal";
+    localStorage.setItem("school_db", JSON.stringify(db));
+}
+
 
 // Global active session state
 let currentUserRole = "";
