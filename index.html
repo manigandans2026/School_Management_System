@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System - Portals</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for beautiful interactive analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ==================== LOGIN CONTAINER ==================== -->
+    <div id="login-container" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-area">
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                </div>
+                <h2 id="login-school-name">School Management System</h2>
+                <p>Select your portal role and sign in.</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-role"><i class="fa-solid fa-user-shield"></i> Portal Role</label>
+                    <select id="login-role" required>
+                        <option value="admin">Admin Portal</option>
+                        <option value="principal">Principal Portal</option>
+                        <option value="teacher">Teacher Portal</option>
+                        <option value="student">Student Portal</option>
+                        <option value="parent">Parent Portal</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Username / ID</label>
+                    <input type="text" id="username" placeholder="Username or User ID" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <div class="error-msg" id="login-error-msg">Invalid credentials or ID for selected role.</div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            <div class="login-footer">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL CONTAINER ==================== -->
+    <div id="admin-panel" class="admin-wrapper hidden">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-graduation-cap brand-icon"></i>
+                <span class="brand-text" id="sidebar-school-name">School Admin</span>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-target="dashboard"><a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                    <li data-target="teachers"><a href="#"><i class="fa-solid fa-chalkboard-teacher"></i> Manage Teachers</a></li>
+                    <li data-target="students"><a href="#"><i class="fa-solid fa-user-graduate"></i> Manage Students</a></li>
+                    <li data-target="parents"><a href="#"><i class="fa-solid fa-users"></i> Manage Parents</a></li>
+                    <li data-target="classes"><a href="#"><i class="fa-solid fa-school"></i> Manage Classes</a></li>
+                    <li data-target="subjects"><a href="#"><i class="fa-solid fa-book"></i> Manage Subjects</a></li>
+                    <li data-target="announcements"><a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                    <li data-target="reports"><a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Reports</a></li>
+                    <li data-target="settings"><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                    <li class="logout-action-btn"><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-left"><h1 class="page-title-label">Dashboard</h1></div>
+                <div class="nav-right">
+                    <div class="academic-year-badge"><i class="fa-solid fa-calendar-days"></i> Academic Year: <span class="current-academic-year-txt">2026-2027</span></div>
+                    <div class="user-profile"><img src="" alt="Logo" class="profile-avatar school-logo-img-src"><span>Administrator</span></div>
+                </div>
+            </header>
+            <!-- View Dashboard -->
+            <section id="view-dashboard" class="content-section">
+                <div class="stats-grid">
+                    <div class="stat-card card-purple"><div class="stat-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div><div class="stat-details"><h3>Total Teachers</h3><p class="stat-number" id="dash-total-teachers">0</p></div></div>
+                    <div class="stat-card card-blue"><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div><div class="stat-details"><h3>Total Students</h3><p class="stat-number" id="dash-total-students">0</p></div></div>
+                    <div class="stat-card card-pink"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-details"><h3>Total Parents</h3><p class="stat-number" id="dash-total-parents">0</p></div></div>
+                    <div class="stat-card card-green"><div class="stat-icon"><i class="fa-solid fa-school"></i></div><div class="stat-details"><h3>Total Classes</h3><p class="stat-number" id="dash-total-classes">0</p></div></div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="dashboard-charts-column">
+                        <div class="glass-card chart-wrapper"><h3>Attendance Statistics (Weekly Average)</h3><div class="chart-container"><canvas id="attendanceChart"></canvas></div></div>
+                        <div class="glass-card chart-wrapper"><h3>User Population Statistics</h3><div class="chart-container"><canvas id="userStatsChart"></canvas></div></div>
+                    </div>
+                    <div class="dashboard-lists-column">
+                        <div class="glass-card list-card"><div class="card-header"><h3>Recent Announcements</h3><button class="btn-text" onclick="switchSection('announcements')">View All</button></div><div class="list-container" id="dash-recent-announcements"></div></div>
+                        <div class="glass-card list-card"><div class="card-header"><h3>Recent Registrations</h3></div><div class="list-container" id="dash-recent-registrations"></div></div>
+                    </div>
+                </div>
+            </section>
+            <!-- View Teachers -->
+            <section id="view-teachers" class="content-section hidden">
+                <div class="action-bar">
+                    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="search-teacher-input" placeholder="Search teacher by name, ID or department..."></div>
+                    <button class="btn btn-primary" onclick="openTeacherModal()"><i class="fa-solid fa-plus"></i> Add Teacher</button>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Teacher ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Qualification</th><th>Assigned Subjects</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="teachers-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- View Students -->
+            <section id="view-students" class="content-section hidden">
+                <div class="action-bar">
+                    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="search-student-input" placeholder="Search student by name, ID or class..."></div>
+                    <button class="btn btn-primary" onclick="openStudentModal()"><i class="fa-solid fa-plus"></i> Add Student</button>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Student ID</th><th>Full Name</th><th>Roll Number</th><th>Class</th><th>Section</th><th>Parent Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+                        <tbody id="students-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- View Parents -->
+            <section id="view-parents" class="content-section hidden">
+                <div class="action-bar">
+                    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="search-parent-input" placeholder="Search parents by name or student..."></div>
+                    <button class="btn btn-primary" onclick="openParentModal()"><i class="fa-solid fa-plus"></i> Add Parent</button>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Parent ID</th><th>Parent Name</th><th>Email</th><th>Phone</th><th>Linked Student</th><th>Relationship</th><th>Actions</th></tr></thead>
+                        <tbody id="parents-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- View Classes -->
+            <section id="view-classes" class="content-section hidden">
+                <div class="action-bar grid-action-bar">
+                    <div class="glass-card compact-action-card"><h4>Create Class</h4><form id="create-class-form" class="inline-form"><input type="text" id="new-class-name" placeholder="Class Name (e.g. Class 10)" required><button type="submit" class="btn btn-primary btn-sm">Create</button></form></div>
+                    <div class="glass-card compact-action-card"><h4>Create Section</h4><form id="create-section-form" class="inline-form"><select id="section-class-select" required><option value="">Select Class</option></select><input type="text" id="new-section-name" placeholder="Section (e.g. A)" required><button type="submit" class="btn btn-primary btn-sm">Create</button></form></div>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Class & Section</th><th>Class Teacher</th><th>Student Strength</th><th>Assigned Students</th><th>Actions</th></tr></thead>
+                        <tbody id="classes-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- View Subjects -->
+            <section id="view-subjects" class="content-section hidden">
+                <div class="action-bar"><div class="glass-card compact-action-card full-width-card"><h4>Add New Subject</h4><form id="create-subject-form" class="inline-form flex-wrap"><input type="text" id="new-subject-name" placeholder="Subject Name" required><select id="subject-teacher-select"><option value="">Assign Teacher</option></select><button type="submit" class="btn btn-primary">Add Subject</button></form></div></div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Subject Name</th><th>Assigned Teacher</th><th>Actions</th></tr></thead>
+                        <tbody id="subjects-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- View Announcements -->
+            <section id="view-announcements" class="content-section hidden">
+                <div class="action-bar"><button class="btn btn-primary" onclick="openAnnouncementModal()"><i class="fa-solid fa-bullhorn"></i> New Announcement</button></div>
+                <div class="announcements-grid" id="announcements-list"></div>
+            </section>
+            <!-- View Reports -->
+            <section id="view-reports" class="content-section hidden">
+                <div class="reports-grid">
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-user-graduate"></i><h3>Student Population Report</h3></div><p>Total Student Count organized by Classes and Strengths.</p><button class="btn btn-outline btn-sm" onclick="generateStudentCountReport()">View Report</button></div>
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-chalkboard-teacher"></i><h3>Teacher Population Report</h3></div><p>Total Teachers, departments, and class teacher assignments.</p><button class="btn btn-outline btn-sm" onclick="generateTeacherCountReport()">View Report</button></div>
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-users-viewfinder"></i><h3>Class-wise Student List</h3></div><p>Detailed list of all students sorted by active classes.</p><button class="btn btn-outline btn-sm" onclick="generateClassWiseReport()">View Report</button></div>
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-clipboard-user"></i><h3>Attendance Summary</h3></div><p>Summary of academic terms and weekly average attendance metrics.</p><button class="btn btn-outline btn-sm" onclick="generateAttendanceReport()">View Report</button></div>
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-tasks"></i><h3>Assignment Submissions</h3></div><p>Status report of assignment submissions by various classes.</p><button class="btn btn-outline btn-sm" onclick="generateAssignmentReport()">View Report</button></div>
+                    <div class="glass-card report-card"><div class="report-header"><i class="fa-solid fa-circle-check"></i><h3>Active Users Report</h3></div><p>Real-time logged-in system interactions summary.</p><button class="btn btn-outline btn-sm" onclick="generateActiveUsersReport()">View Report</button></div>
+                </div>
+                <div id="report-output-box" class="glass-card hidden margin-top-lg"><div class="card-header"><h3 id="report-title-label">Report Title</h3><button class="btn btn-outline btn-sm" onclick="closeReportBox()">Close Report</button></div><div class="report-output-content" id="report-content-body"></div></div>
+            </section>
+            <!-- View Settings -->
+            <section id="view-settings" class="content-section hidden">
+                <div class="settings-container">
+                    <div class="glass-card settings-card"><h3>General Settings</h3><form id="general-settings-form"><div class="input-group"><label for="setting-school-name">School Name</label><input type="text" id="setting-school-name" required></div><div class="input-group"><label for="setting-school-logo">School Logo URL</label><input type="url" id="setting-school-logo" required></div><div class="input-group"><label for="setting-academic-year">Academic Year</label><input type="text" id="setting-academic-year" required></div><button type="submit" class="btn btn-primary">Save Settings</button></form></div>
+                    <div class="glass-card settings-card"><h3>Security & Account</h3><form id="change-password-form"><div class="input-group"><label for="current-admin-pass">Current Password</label><input type="password" id="current-admin-pass" placeholder="••••••••" required></div><div class="input-group"><label for="new-admin-pass">New Password</label><input type="password" id="new-admin-pass" placeholder="••••••••" required></div><button type="submit" class="btn btn-primary">Change Password</button></form></div>
+                    <div class="glass-card settings-card"><h3>Backup & System</h3><p class="settings-desc">Download a backup copy of all data structures managed on local storage.</p><button class="btn btn-outline" onclick="backupDatabase()"><i class="fa-solid fa-download"></i> Backup Database</button></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== PARENT PORTAL PANEL ==================== -->
+    <div id="parent-panel" class="admin-wrapper hidden">
+        <aside class="sidebar sidebar-parent">
+            <div class="sidebar-brand"><i class="fa-solid fa-users brand-icon"></i><span class="brand-text">Parent Portal</span></div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-role="parent" data-target="parent-dashboard"><a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li data-role="parent" data-target="parent-announcements"><a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                    <li data-role="parent" data-target="parent-messages"><a href="#"><i class="fa-solid fa-comments"></i> Messages</a></li>
+                    <li data-role="parent" data-target="parent-attendance"><a href="#"><i class="fa-solid fa-clipboard-user"></i> Child Attendance</a></li>
+                    <li data-role="parent" data-target="parent-assignments"><a href="#"><i class="fa-solid fa-book-open"></i> Homework & Assignments</a></li>
+                    <li data-role="parent" data-target="parent-results"><a href="#"><i class="fa-solid fa-square-poll-vertical"></i> Exam Results</a></li>
+                    <li data-role="parent" data-target="parent-fees"><a href="#"><i class="fa-solid fa-receipt"></i> Fee Reminders</a></li>
+                    <li data-role="parent" data-target="parent-profile"><a href="#"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+                    <li class="logout-action-btn"><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-left"><h1 id="parent-title">Parent Dashboard</h1></div>
+                <div class="nav-right">
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-tag"></i> Role: <span>Parent</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="parent-profile-name">Parent Account</span></div>
+                </div>
+            </header>
+
+            <!-- Parent Dashboard View -->
+            <section id="view-parent-dashboard" class="content-section parent-view-sec">
+                <div class="dashboard-parent-grid">
+                    <!-- Child Info Card -->
+                    <div class="glass-card dash-row-1">
+                        <h3>Child Information</h3>
+                        <div class="child-info-box margin-top-md">
+                            <div class="child-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                            <div>
+                                <h4 id="parent-child-name">John Doe</h4>
+                                <p class="text-secondary" id="parent-child-class">Class: 7 | Section: A</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Attendance Overview -->
+                    <div class="glass-card dash-row-1">
+                        <h3>Attendance Overview</h3>
+                        <div class="attendance-stat-box margin-top-md">
+                            <div class="attendance-circle">
+                                <span id="parent-child-att-pct">92%</span>
+                                <small>Present</small>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pending Homework count -->
+                    <div class="glass-card dash-row-1">
+                        <h3>Pending Homework</h3>
+                        <div class="pending-homework-box margin-top-md">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <div>
+                                <h4 id="parent-pending-hw-count">3 Assignments</h4>
+                                <span class="badge badge-danger">Due Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Fee status card -->
+                    <div class="glass-card dash-row-1">
+                        <h3>Fee Reminder Status</h3>
+                        <div class="fee-status-box margin-top-md">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <div>
+                                <h4 id="parent-fee-status">No Dues</h4>
+                                <p class="text-secondary">All payments are up to date</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-layout margin-top-lg">
+                    <div class="dashboard-charts-column">
+                        <div class="glass-card">
+                            <h3>Latest Exam Results</h3>
+                            <table class="data-table margin-top-md">
+                                <thead><tr><th>Subject</th><th>Marks</th><th>Total</th><th>Grade</th></tr></thead>
+                                <tbody id="parent-child-results-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="glass-card">
+                            <h3>Today's Homework & Assignments</h3>
+                            <div class="list-container margin-top-md" id="parent-homework-list"></div>
+                        </div>
+                    </div>
+                    <div class="dashboard-lists-column">
+                        <div class="glass-card">
+                            <h3>Recent Announcements</h3>
+                            <div class="list-container margin-top-md" id="parent-dash-announcements"></div>
+                        </div>
+                        <div class="glass-card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions-box margin-top-md">
+                                <button class="btn btn-primary btn-sm" onclick="switchParentPortalSection('parent-messages')"><i class="fa-solid fa-envelope"></i> Message Teacher</button>
+                                <button class="btn btn-outline btn-sm" onclick="switchParentPortalSection('parent-attendance')"><i class="fa-solid fa-calendar"></i> View Attendance</button>
+                                <button class="btn btn-outline btn-sm" onclick="switchParentPortalSection('parent-fees')"><i class="fa-solid fa-wallet"></i> Pay Fees</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parent Announcements View -->
+            <section id="view-parent-announcements" class="content-section parent-view-sec hidden">
+                <div class="announcements-grid" id="parent-all-announcements"></div>
+            </section>
+
+            <!-- Parent Messages View -->
+            <section id="view-parent-messages" class="content-section parent-view-sec hidden">
+                <div class="glass-card chat-workspace">
+                    <div class="chat-sidebar">
+                        <h4>Contact Teachers</h4>
+                        <ul id="parent-teachers-chat-list" class="chat-users-list"></ul>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header"><h4 id="parent-chat-title">Select a teacher to start chat</h4></div>
+                        <div class="chat-messages-area" id="parent-chat-msg-area"></div>
+                        <form id="parent-chat-input-form" class="chat-input-form">
+                            <input type="text" id="parent-chat-msg-input" placeholder="Type a message..." required>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parent Child Attendance View -->
+            <section id="view-parent-attendance" class="content-section parent-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Child Attendance Records</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Date</th><th>Subject/Period</th><th>Status</th></tr></thead>
+                        <tbody id="parent-attendance-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Parent Homework & Assignments View -->
+            <section id="view-parent-assignments" class="content-section parent-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Child Assignment Submission Status</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Assignment</th><th>Subject</th><th>Due Date</th><th>Submission Status</th></tr></thead>
+                        <tbody id="parent-assignments-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Parent Exam Results View -->
+            <section id="view-parent-results" class="content-section parent-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Academic Term Exam Results</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Exam Name</th><th>Subject</th><th>Marks</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+                        <tbody id="parent-all-results-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Parent Fee Reminders View -->
+            <section id="view-parent-fees" class="content-section parent-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Fee Installments & Reminders</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Fee Category</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="parent-fees-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Parent Profile View -->
+            <section id="view-parent-profile" class="content-section parent-view-sec hidden">
+                <div class="glass-card max-w-md">
+                    <h3>Update Contact Details</h3>
+                    <form id="parent-profile-update-form" class="margin-top-md">
+                        <div class="input-group"><label for="parent-prof-name">Parent Name</label><input type="text" id="parent-prof-name" readonly></div>
+                        <div class="input-group"><label for="parent-prof-email">Email Address</label><input type="email" id="parent-prof-email" required></div>
+                        <div class="input-group"><label for="parent-prof-phone">Phone Number</label><input type="tel" id="parent-prof-phone" required></div>
+                        <div class="input-group"><label for="parent-prof-pass">Change Password</label><input type="password" id="parent-prof-pass" placeholder="••••••••"></div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== TEACHER PORTAL PANEL ==================== -->
+    <div id="teacher-panel" class="admin-wrapper hidden">
+        <aside class="sidebar sidebar-teacher">
+            <div class="sidebar-brand"><i class="fa-solid fa-chalkboard-teacher"></i><span class="brand-text">Teacher Portal</span></div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-role="teacher" data-target="teacher-dashboard"><a href="#"><i class="fa-solid fa-home"></i> Dashboard</a></li>
+                    <li data-role="teacher" data-target="teacher-classes"><a href="#"><i class="fa-solid fa-school"></i> My Classes</a></li>
+                    <li data-role="teacher" data-target="teacher-students"><a href="#"><i class="fa-solid fa-users"></i> Students List</a></li>
+                    <li data-role="teacher" data-target="teacher-attendance"><a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance Check</a></li>
+                    <li data-role="teacher" data-target="teacher-assignments"><a href="#"><i class="fa-solid fa-tasks"></i> Assignments</a></li>
+                    <li data-role="teacher" data-target="teacher-materials"><a href="#"><i class="fa-solid fa-file-pdf"></i> Study Materials</a></li>
+                    <li data-role="teacher" data-target="teacher-announcements"><a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                    <li data-role="teacher" data-target="teacher-messages"><a href="#"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                    <li data-role="teacher" data-target="teacher-timetable"><a href="#"><i class="fa-solid fa-clock"></i> Timetable</a></li>
+                    <li data-role="teacher" data-target="teacher-profile"><a href="#"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+                    <li class="logout-action-btn"><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-left"><h1 id="teacher-title">Teacher Dashboard</h1></div>
+                <div class="nav-right">
+                    <div class="academic-year-badge"><i class="fa-solid fa-chalkboard-teacher"></i> Role: <span>Teacher</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="teacher-profile-name">Teacher</span></div>
+                </div>
+            </header>
+
+            <!-- Teacher Dashboard -->
+            <section id="view-teacher-dashboard" class="content-section teacher-view-sec">
+                <div class="stats-grid">
+                    <div class="stat-card card-purple"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-details"><h3>My Classes</h3><p class="stat-number" id="teach-dash-classes">Class 10, Class 12</p></div></div>
+                    <div class="stat-card card-blue"><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div><div class="stat-details"><h3>Total Students</h3><p class="stat-number" id="teach-dash-students">128</p></div></div>
+                    <div class="stat-card card-pink"><div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div><div class="stat-details"><h3>Attendance Rate</h3><p class="stat-number">92%</p></div></div>
+                    <div class="stat-card card-green"><div class="stat-icon"><i class="fa-solid fa-bell"></i></div><div class="stat-details"><h3>Pending Review</h3><p class="stat-number" id="teach-dash-pending-review">15 Assignments</p></div></div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="dashboard-charts-column">
+                        <div class="glass-card">
+                            <h3>Today's Timetable</h3>
+                            <table class="data-table margin-top-md">
+                                <thead><tr><th>Period</th><th>Time</th><th>Class</th><th>Subject</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1</td><td>08:00 - 08:45</td><td>Class 10 - A</td><td>Mathematics</td></tr>
+                                    <tr><td>2</td><td>08:45 - 09:30</td><td>Class 10 - B</td><td>Algebra</td></tr>
+                                    <tr><td>3</td><td>09:45 - 10:30</td><td>Class 12 - A</td><td>Calculus</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dashboard-lists-column">
+                        <div class="glass-card">
+                            <h3>School Announcements</h3>
+                            <div class="list-container margin-top-md" id="teacher-dash-announcements"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Classes View -->
+            <section id="view-teacher-classes" class="content-section teacher-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Assigned Classes & Sections</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Class</th><th>Section</th><th>Subject Assigned</th><th>Strength</th></tr></thead>
+                        <tbody id="teacher-assigned-classes-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teacher Students List View -->
+            <section id="view-teacher-students" class="content-section teacher-view-sec hidden">
+                <div class="glass-card">
+                    <h3>My Students Register</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Roll</th><th>Parent Name</th><th>Phone</th></tr></thead>
+                        <tbody id="teacher-students-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teacher Attendance View -->
+            <section id="view-teacher-attendance" class="content-section teacher-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Mark Daily Attendance</h3>
+                    <div class="inline-form margin-bottom-md">
+                        <select id="teacher-attendance-class-select" class="btn btn-outline" style="background:#111827;"></select>
+                        <input type="date" id="teacher-attendance-date" class="btn btn-outline" style="background:#111827;">
+                        <button class="btn btn-primary" onclick="loadAttendanceClassList()">Load Students</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Roll Number</th><th>Student Name</th><th>Status</th></tr></thead>
+                        <tbody id="teacher-attendance-students-tbody"></tbody>
+                    </table>
+                    <button class="btn btn-primary margin-top-md" onclick="submitAttendanceSheet()"><i class="fa-solid fa-save"></i> Save Attendance</button>
+                </div>
+            </section>
+
+            <!-- Teacher Assignments View -->
+            <section id="view-teacher-assignments" class="content-section teacher-view-sec hidden">
+                <div class="action-bar"><button class="btn btn-primary" onclick="openTeacherAssignmentModal()"><i class="fa-solid fa-plus"></i> Create Assignment</button></div>
+                <div class="glass-card">
+                    <h3>Active Homework Tasks</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Title</th><th>Class</th><th>Due Date</th><th>Submissions</th><th>Action</th></tr></thead>
+                        <tbody id="teacher-assignments-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teacher Study Materials View -->
+            <section id="view-teacher-materials" class="content-section teacher-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Upload Study Materials</h3>
+                    <form id="teacher-material-form" class="inline-form margin-bottom-lg">
+                        <input type="text" id="mat-title" placeholder="Material Title (e.g. Physics Lesson 1)" required>
+                        <input type="text" id="mat-url" placeholder="Document Link / Reference Link" required>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </form>
+                    <table class="data-table">
+                        <thead><tr><th>Title</th><th>Resource Link</th><th>Date Uploaded</th></tr></thead>
+                        <tbody id="teacher-materials-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teacher Announcements View -->
+            <section id="view-teacher-announcements" class="content-section teacher-view-sec hidden">
+                <div class="announcements-grid" id="teacher-announcements-list"></div>
+            </section>
+
+            <!-- Teacher Messages View -->
+            <section id="view-teacher-messages" class="content-section teacher-view-sec hidden">
+                <div class="glass-card chat-workspace">
+                    <div class="chat-sidebar">
+                        <h4>Contact Parents</h4>
+                        <ul id="teacher-parents-chat-list" class="chat-users-list"></ul>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header"><h4 id="teacher-chat-title">Select a parent to start chat</h4></div>
+                        <div class="chat-messages-area" id="teacher-chat-msg-area"></div>
+                        <form id="teacher-chat-input-form" class="chat-input-form">
+                            <input type="text" id="teacher-chat-msg-input" placeholder="Type a message..." required>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Timetable View -->
+            <section id="view-teacher-timetable" class="content-section teacher-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Weekly Class Timetable Matrix</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Day</th><th>Period 1 (8 AM)</th><th>Period 2 (9 AM)</th><th>Period 3 (10 AM)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Monday</td><td>Class 10 - A (Math)</td><td>Class 10 - B (Algebra)</td><td>Class 12 - A (Calculus)</td></tr>
+                            <tr><td>Tuesday</td><td>Class 10 - B (Algebra)</td><td>Class 10 - A (Math)</td><td>Free</td></tr>
+                            <tr><td>Wednesday</td><td>Class 10 - A (Math)</td><td>Free</td><td>Class 12 - A (Calculus)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teacher Profile View -->
+            <section id="view-teacher-profile" class="content-section teacher-view-sec hidden">
+                <div class="glass-card max-w-md">
+                    <h3>Teacher Profile & Security</h3>
+                    <form id="teacher-profile-update-form" class="margin-top-md">
+                        <div class="input-group"><label>Teacher ID</label><input type="text" id="teacher-prof-id" readonly></div>
+                        <div class="input-group"><label>Full Name</label><input type="text" id="teacher-prof-name" readonly></div>
+                        <div class="input-group"><label>Email Address</label><input type="email" id="teacher-prof-email" required></div>
+                        <div class="input-group"><label>Phone Number</label><input type="tel" id="teacher-prof-phone" required></div>
+                        <div class="input-group"><label>New Password</label><input type="password" id="teacher-prof-pass" placeholder="••••••••"></div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== STUDENT PORTAL PANEL ==================== -->
+    <div id="student-panel" class="admin-wrapper hidden">
+        <aside class="sidebar sidebar-student">
+            <div class="sidebar-brand"><i class="fa-solid fa-user-graduate"></i><span class="brand-text">Student Portal</span></div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-role="student" data-target="student-dashboard"><a href="#"><i class="fa-solid fa-home"></i> Dashboard</a></li>
+                    <li data-role="student" data-target="student-homework"><a href="#"><i class="fa-solid fa-book-reader"></i> Homework</a></li>
+                    <li data-role="student" data-target="student-assignments"><a href="#"><i class="fa-solid fa-pencil"></i> Assignments</a></li>
+                    <li data-role="student" data-target="student-materials"><a href="#"><i class="fa-solid fa-folder-open"></i> Study Materials</a></li>
+                    <li data-role="student" data-target="student-announcements"><a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                    <li data-role="student" data-target="student-messages"><a href="#"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                    <li class="logout-action-btn"><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-left"><h1 id="student-title">Student Dashboard</h1></div>
+                <div class="nav-right">
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-graduate"></i> Role: <span>Student</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="student-profile-name">Student</span></div>
+                </div>
+            </header>
+
+            <!-- Student Dashboard -->
+            <section id="view-student-dashboard" class="content-section student-view-sec">
+                <div class="stats-grid">
+                    <div class="stat-card card-purple"><div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div><div class="stat-details"><h3>Attendance Rate</h3><p class="stat-number">92%</p></div></div>
+                    <div class="stat-card card-blue"><div class="stat-icon"><i class="fa-solid fa-hourglass-start"></i></div><div class="stat-details"><h3>Pending Assignments</h3><p class="stat-number" id="student-dash-pending-tasks">3</p></div></div>
+                    <div class="stat-card card-pink"><div class="stat-icon"><i class="fa-solid fa-award"></i></div><div class="stat-details"><h3>Latest Grade</h3><p class="stat-number">A</p></div></div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="dashboard-charts-column">
+                        <div class="glass-card">
+                            <h3>Today's Timetable</h3>
+                            <table class="data-table margin-top-md">
+                                <thead><tr><th>Period</th><th>Subject</th><th>Time</th><th>Teacher</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Mathematics</td><td>08:00 - 08:45</td><td>Sarah Connor</td></tr>
+                                    <tr><td>2</td><td>Science</td><td>08:45 - 09:30</td><td>David Miller</td></tr>
+                                    <tr><td>3</td><td>English</td><td>09:45 - 10:30</td><td>Robert Downey</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dashboard-lists-column">
+                        <div class="glass-card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions-box margin-top-md">
+                                <button class="btn btn-primary btn-block" onclick="switchStudentPortalSection('student-homework')">View Homework</button>
+                                <button class="btn btn-outline btn-block" onclick="switchStudentPortalSection('student-messages')">Contact Teachers</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Homework View -->
+            <section id="view-student-homework" class="content-section student-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Pending & Completed Homework</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Title</th><th>Subject</th><th>Due Date</th><th>Status</th></tr></thead>
+                        <tbody id="student-homework-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Student Assignments View -->
+            <section id="view-student-assignments" class="content-section student-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Submit Assignment Documents</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Assignment Title</th><th>Due Date</th><th>Upload Action</th></tr></thead>
+                        <tbody id="student-assignments-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Student Study Materials View -->
+            <section id="view-student-materials" class="content-section student-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Reference Links & Materials</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Title</th><th>Download / Link</th></tr></thead>
+                        <tbody id="student-materials-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Student Announcements View -->
+            <section id="view-student-announcements" class="content-section student-view-sec hidden">
+                <div class="announcements-grid" id="student-announcements-list"></div>
+            </section>
+
+            <!-- Student Messages View -->
+            <section id="view-student-messages" class="content-section student-view-sec hidden">
+                <div class="glass-card chat-workspace">
+                    <div class="chat-sidebar">
+                        <h4>Contact Teachers</h4>
+                        <ul id="student-teachers-chat-list" class="chat-users-list"></ul>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header"><h4 id="student-chat-title">Select a teacher to start chat</h4></div>
+                        <div class="chat-messages-area" id="student-chat-msg-area"></div>
+                        <form id="student-chat-input-form" class="chat-input-form">
+                            <input type="text" id="student-chat-msg-input" placeholder="Type a message..." required>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== PRINCIPAL PORTAL PANEL ==================== -->
+    <div id="principal-panel" class="admin-wrapper hidden">
+        <aside class="sidebar sidebar-principal">
+            <div class="sidebar-brand"><i class="fa-solid fa-user-tie brand-icon"></i><span class="brand-text">Principal Portal</span></div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active" data-role="principal" data-target="principal-dashboard"><a href="#"><i class="fa-solid fa-home"></i> Dashboard</a></li>
+                    <li data-role="principal" data-target="principal-attendance"><a href="#"><i class="fa-solid fa-clipboard-user"></i> Attendance Reports</a></li>
+                    <li data-role="principal" data-target="principal-performance"><a href="#"><i class="fa-solid fa-line-chart"></i> Academic Performance</a></li>
+                    <li data-role="principal" data-target="principal-announcements"><a href="#"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+                    <li data-role="principal" data-target="principal-messages"><a href="#"><i class="fa-solid fa-comments"></i> Messages</a></li>
+                    <li class="logout-action-btn"><a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-left"><h1 id="principal-title">Principal Dashboard</h1></div>
+                <div class="nav-right">
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-shield"></i> Role: <span>Principal</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="principal-profile-name">Principal</span></div>
+                </div>
+            </header>
+
+            <!-- Principal Dashboard -->
+            <section id="view-principal-dashboard" class="content-section principal-view-sec">
+                <div class="stats-grid">
+                    <div class="stat-card card-purple"><div class="stat-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div><div class="stat-details"><h3>Total Teachers</h3><p class="stat-number" id="principal-dash-teachers">48</p></div></div>
+                    <div class="stat-card card-blue"><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div><div class="stat-details"><h3>Total Students</h3><p class="stat-number" id="principal-dash-students">1256</p></div></div>
+                    <div class="stat-card card-pink"><div class="stat-icon"><i class="fa-solid fa-school"></i></div><div class="stat-details"><h3>Total Classes</h3><p class="stat-number" id="principal-dash-classes">36</p></div></div>
+                    <div class="stat-card card-green"><div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div><div class="stat-details"><h3>Daily Attendance</h3><p class="stat-number">92%</p></div></div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="dashboard-charts-column">
+                        <div class="glass-card">
+                            <h3>Academic Performance Overview</h3>
+                            <table class="data-table margin-top-md">
+                                <thead><tr><th>Student Name</th><th>Class</th><th>Average %</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Aarav Sharma</td><td>Class 10</td><td>95%</td></tr>
+                                    <tr><td>Diya Patel</td><td>Class 10</td><td>93%</td></tr>
+                                    <tr><td>Rohan Verma</td><td>Class 12</td><td>91%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dashboard-lists-column">
+                        <div class="glass-card">
+                            <h3>Recent Announcements</h3>
+                            <div class="list-container margin-top-md" id="principal-dash-announcements"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Principal Attendance View -->
+            <section id="view-principal-attendance" class="content-section principal-view-sec hidden">
+                <div class="glass-card">
+                    <h3>School Attendance Summary</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Class</th><th>Student Strength</th><th>Daily Present Rate</th></tr></thead>
+                        <tbody>
+                            <tr><td>Class 10 - A</td><td>30</td><td>96%</td></tr>
+                            <tr><td>Class 10 - B</td><td>28</td><td>91%</td></tr>
+                            <tr><td>Class 12 - A</td><td>25</td><td>95%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Principal Academic Performance View -->
+            <section id="view-principal-performance" class="content-section principal-view-sec hidden">
+                <div class="glass-card">
+                    <h3>Students Performance & Review</h3>
+                    <table class="data-table margin-top-md">
+                        <thead><tr><th>Name</th><th>Class</th><th>Grade Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Aarav Sharma</td><td>Class 10</td><td><span class="badge badge-success">Top Performer (95%)</span></td></tr>
+                            <tr><td>Diya Patel</td><td>Class 10</td><td><span class="badge badge-success">Top Performer (93%)</span></td></tr>
+                            <tr><td>Neha Gupta</td><td>Class 10</td><td><span class="badge badge-danger">Needs Improvement (58%)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Principal Announcements View -->
+            <section id="view-principal-announcements" class="content-section principal-view-sec hidden">
+                <div class="action-bar"><button class="btn btn-primary" onclick="openAnnouncementModal()"><i class="fa-solid fa-plus"></i> Post Announcement</button></div>
+                <div class="announcements-grid" id="principal-announcements-list"></div>
+            </section>
+
+            <!-- Principal Messages View -->
+            <section id="view-principal-messages" class="content-section principal-view-sec hidden">
+                <div class="glass-card chat-workspace">
+                    <div class="chat-sidebar">
+                        <h4>Contact Staff</h4>
+                        <ul id="principal-staff-chat-list" class="chat-users-list"></ul>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header"><h4 id="principal-chat-title">Select staff to start chat</h4></div>
+                        <div class="chat-messages-area" id="principal-chat-msg-area"></div>
+                        <form id="principal-chat-input-form" class="chat-input-form">
+                            <input type="text" id="principal-chat-msg-input" placeholder="Type a message..." required>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- 1. Teacher Modal -->
+    <div id="teacher-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeTeacherModal()">&times;</span>
+            <h3 id="teacher-modal-title">Add New Teacher</h3>
+            <form id="teacher-form">
+                <input type="hidden" id="teacher-id-hidden">
+                <div class="form-grid">
+                    <div class="input-group"><label for="teacher-id">Teacher ID</label><input type="text" id="teacher-id" required></div>
+                    <div class="input-group"><label for="teacher-name">Full Name</label><input type="text" id="teacher-name" required></div>
+                    <div class="input-group"><label for="teacher-email">Email Address</label><input type="email" id="teacher-email" required></div>
+                    <div class="input-group"><label for="teacher-phone">Phone Number</label><input type="tel" id="teacher-phone" required></div>
+                    <div class="input-group"><label for="teacher-dept">Department</label><input type="text" id="teacher-dept" required></div>
+                    <div class="input-group"><label for="teacher-qual">Qualification</label><input type="text" id="teacher-qual" required></div>
+                    <div class="input-group"><label for="teacher-pass">Password</label><input type="password" id="teacher-pass" placeholder="••••••••" required></div>
+                    <div class="input-group"><label for="teacher-subjects">Assign Subjects</label><input type="text" id="teacher-subjects" placeholder="e.g. Physics, Chemistry"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeTeacherModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Student Modal -->
+    <div id="student-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeStudentModal()">&times;</span>
+            <h3 id="student-modal-title">Add New Student</h3>
+            <form id="student-form">
+                <input type="hidden" id="student-id-hidden">
+                <div class="form-grid">
+                    <div class="input-group"><label for="student-id">Student ID</label><input type="text" id="student-id" required></div>
+                    <div class="input-group"><label for="student-name">Full Name</label><input type="text" id="student-name" required></div>
+                    <div class="input-group"><label for="student-roll">Roll Number</label><input type="text" id="student-roll" required></div>
+                    <div class="input-group"><label for="student-class">Class</label><select id="student-class" required><option value="">Select Class</option></select></div>
+                    <div class="input-group"><label for="student-section">Section</label><select id="student-section" required><option value="">Select Section</option></select></div>
+                    <div class="input-group"><label for="student-parent">Parent Name</label><input type="text" id="student-parent" required></div>
+                    <div class="input-group"><label for="student-email">Email Address</label><input type="email" id="student-email" required></div>
+                    <div class="input-group"><label for="student-phone">Phone Number</label><input type="tel" id="student-phone" required></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Student Profile Modal -->
+    <div id="student-profile-modal" class="modal hidden">
+        <div class="modal-content glass-card max-w-md">
+            <span class="close-btn" onclick="closeStudentProfileModal()">&times;</span>
+            <h3>Student Profile Card</h3>
+            <div id="student-profile-details" class="profile-details-view"></div>
+            <div class="modal-footer"><button type="button" class="btn btn-primary btn-block" onclick="closeStudentProfileModal()">Close</button></div>
+        </div>
+    </div>
+
+    <!-- 4. Promote Student Modal -->
+    <div id="student-promote-modal" class="modal hidden">
+        <div class="modal-content glass-card max-w-sm">
+            <span class="close-btn" onclick="closeStudentPromoteModal()">&times;</span>
+            <h3>Promote Student</h3>
+            <form id="student-promote-form">
+                <input type="hidden" id="promote-student-id">
+                <p class="margin-bottom-md">Promote <strong id="promote-student-name">Student</strong> to the next class.</p>
+                <div class="input-group"><label for="promote-class">Next Class</label><select id="promote-class" required></select></div>
+                <div class="input-group"><label for="promote-section">Next Section</label><select id="promote-section" required></select></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeStudentPromoteModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Promote Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Parent Modal -->
+    <div id="parent-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeParentModal()">&times;</span>
+            <h3 id="parent-modal-title">Add New Parent</h3>
+            <form id="parent-form">
+                <input type="hidden" id="parent-id-hidden">
+                <div class="form-grid">
+                    <div class="input-group"><label for="parent-id">Parent ID</label><input type="text" id="parent-id" required></div>
+                    <div class="input-group"><label for="parent-name">Parent Name</label><input type="text" id="parent-name" required></div>
+                    <div class="input-group"><label for="parent-email">Email Address</label><input type="email" id="parent-email" required></div>
+                    <div class="input-group"><label for="parent-phone">Phone Number</label><input type="tel" id="parent-phone" required></div>
+                    <div class="input-group"><label for="parent-student">Student Name</label><select id="parent-student" required><option value="">Link Student</option></select></div>
+                    <div class="input-group"><label for="parent-relationship">Relationship</label><select id="parent-relationship" required><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option></select></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeParentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Parent</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Announcement Modal -->
+    <div id="announcement-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeAnnouncementModal()">&times;</span>
+            <h3 id="announcement-modal-title">Create Announcement</h3>
+            <form id="announcement-form">
+                <input type="hidden" id="announcement-id-hidden">
+                <div class="input-group"><label for="announcement-title">Title</label><input type="text" id="announcement-title" required></div>
+                <div class="input-group"><label for="announcement-content">Message Details</label><textarea id="announcement-content" rows="4" required></textarea></div>
+                <div class="input-group"><label for="announcement-recipients">Recipients</label><select id="announcement-recipients" required><option value="All">All Teachers, Students, and Parents</option><option value="Teachers">Teachers Only</option><option value="Parents">Parents Only</option><option value="Students">Students Only</option></select></div>
+                <div class="input-group"><label for="announcement-file">Upload Image/PDF (Link)</label><input type="text" id="announcement-file" placeholder="Enter image URL or document link"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAnnouncementModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. Teacher Assignment Modal -->
+    <div id="teacher-assignment-modal" class="modal hidden">
+        <div class="modal-content glass-card max-w-md">
+            <span class="close-btn" onclick="closeTeacherAssignmentModal()">&times;</span>
+            <h3>Create Homework Assignment</h3>
+            <form id="teacher-assignment-form">
+                <div class="input-group"><label for="teach-assign-title">Title</label><input type="text" id="teach-assign-title" required></div>
+                <div class="input-group"><label for="teach-assign-class">Class Name</label><select id="teach-assign-class" required></select></div>
+                <div class="input-group"><label for="teach-assign-due">Due Date</label><input type="date" id="teach-assign-due" required></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeTeacherAssignmentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN JS SCRIPT ==================== -->
+    <script src="app.js"></script>
+</body>
+</html>
