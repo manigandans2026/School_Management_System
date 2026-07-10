@@ -141,7 +141,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Setup sidebar clicks
     setupSidebarActions();
+
+    // Close sidebar when a menu item is clicked (mobile UX)
+    document.querySelectorAll(".sidebar-menu li a").forEach(link => {
+        link.addEventListener("click", () => {
+            if (window.innerWidth <= 768) {
+                closeAllSidebars();
+            }
+        });
+    });
 });
+
+// ==================== MOBILE SIDEBAR TOGGLE ====================
+function toggleSidebar(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+    const sidebar = panel.querySelector(".sidebar");
+    const overlay = document.getElementById("sidebar-overlay");
+    if (!sidebar) return;
+
+    const isOpen = sidebar.classList.contains("sidebar-open");
+    if (isOpen) {
+        sidebar.classList.remove("sidebar-open");
+        if (overlay) {
+            overlay.classList.remove("active");
+        }
+    } else {
+        // Close any other open sidebar first
+        document.querySelectorAll(".sidebar.sidebar-open").forEach(s => s.classList.remove("sidebar-open"));
+        sidebar.classList.add("sidebar-open");
+        if (overlay) {
+            overlay.classList.add("active");
+        }
+    }
+}
+
+function closeAllSidebars() {
+    document.querySelectorAll(".sidebar.sidebar-open").forEach(s => s.classList.remove("sidebar-open"));
+    const overlay = document.getElementById("sidebar-overlay");
+    if (overlay) overlay.classList.remove("active");
+}
+
 
 // ==================== AUTHENTICATION ====================
 function handleLogin(e) {

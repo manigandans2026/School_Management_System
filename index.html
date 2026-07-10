@@ -77,10 +77,15 @@
         </aside>
         <main class="main-content">
             <header class="top-nav">
-                <div class="nav-left"><h1 class="page-title-label">Dashboard</h1></div>
+                <div class="nav-left">
+                    <button class="hamburger-btn" id="admin-hamburger" onclick="toggleSidebar('admin-panel')" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 class="page-title-label">Dashboard</h1>
+                </div>
                 <div class="nav-right">
-                    <div class="academic-year-badge"><i class="fa-solid fa-calendar-days"></i> Academic Year: <span class="current-academic-year-txt">2026-2027</span></div>
-                    <div class="user-profile"><img src="" alt="Logo" class="profile-avatar school-logo-img-src"><span>Administrator</span></div>
+                    <div class="academic-year-badge"><i class="fa-solid fa-calendar-days"></i> <span class="current-academic-year-txt">2026-2027</span></div>
+                    <div class="user-profile"><img src="" alt="Logo" class="profile-avatar school-logo-img-src"><span class="profile-name-text">Administrator</span></div>
                 </div>
             </header>
             <!-- View Dashboard -->
@@ -212,10 +217,15 @@
         </aside>
         <main class="main-content">
             <header class="top-nav">
-                <div class="nav-left"><h1 id="parent-title">Parent Dashboard</h1></div>
+                <div class="nav-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar('parent-panel')" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="parent-title">Parent Dashboard</h1>
+                </div>
                 <div class="nav-right">
-                    <div class="academic-year-badge"><i class="fa-solid fa-user-tag"></i> Role: <span>Parent</span></div>
-                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="parent-profile-name">Parent Account</span></div>
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-tag"></i> <span>Parent</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="parent-profile-name" class="profile-name-text">Parent Account</span></div>
                 </div>
             </header>
 
@@ -403,10 +413,15 @@
         </aside>
         <main class="main-content">
             <header class="top-nav">
-                <div class="nav-left"><h1 id="teacher-title">Teacher Dashboard</h1></div>
+                <div class="nav-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar('teacher-panel')" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="teacher-title">Teacher Dashboard</h1>
+                </div>
                 <div class="nav-right">
-                    <div class="academic-year-badge"><i class="fa-solid fa-chalkboard-teacher"></i> Role: <span>Teacher</span></div>
-                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="teacher-profile-name">Teacher</span></div>
+                    <div class="academic-year-badge"><i class="fa-solid fa-chalkboard-teacher"></i> <span>Teacher</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="teacher-profile-name" class="profile-name-text">Teacher</span></div>
                 </div>
             </header>
 
@@ -581,10 +596,15 @@
         </aside>
         <main class="main-content">
             <header class="top-nav">
-                <div class="nav-left"><h1 id="student-title">Student Dashboard</h1></div>
+                <div class="nav-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar('student-panel')" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="student-title">Student Dashboard</h1>
+                </div>
                 <div class="nav-right">
-                    <div class="academic-year-badge"><i class="fa-solid fa-user-graduate"></i> Role: <span>Student</span></div>
-                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="student-profile-name">Student</span></div>
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-graduate"></i> <span>Student</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="student-profile-name" class="profile-name-text">Student</span></div>
                 </div>
             </header>
 
@@ -696,10 +716,15 @@
         </aside>
         <main class="main-content">
             <header class="top-nav">
-                <div class="nav-left"><h1 id="principal-title">Principal Dashboard</h1></div>
+                <div class="nav-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar('principal-panel')" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="principal-title">Principal Dashboard</h1>
+                </div>
                 <div class="nav-right">
-                    <div class="academic-year-badge"><i class="fa-solid fa-user-shield"></i> Role: <span>Principal</span></div>
-                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="principal-profile-name">Principal</span></div>
+                    <div class="academic-year-badge"><i class="fa-solid fa-user-shield"></i> <span>Principal</span></div>
+                    <div class="user-profile"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=60" alt="Avatar" class="profile-avatar"><span id="principal-profile-name" class="profile-name-text">Principal</span></div>
                 </div>
             </header>
 
@@ -928,6 +953,9 @@
             </form>
         </div>
     </div>
+
+    <!-- Sidebar Overlay for mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="closeAllSidebars()"></div>
 
     <!-- ==================== MAIN JS SCRIPT ==================== -->
     <script src="app.js"></script>
