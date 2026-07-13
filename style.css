@@ -2013,7 +2013,10 @@ ul {
 
 @media (max-width: 768px) {
     .landing-wrapper {
-        padding-top: 140px;
+        padding-top: 80px;
+    }
+    .landing-hero {
+        padding: 2rem 5% 2rem 5%;
     }
     .pricing-grid {
         grid-template-columns: 1fr;
