@@ -2107,3 +2107,24 @@ ul {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+@keyframes moveFrontBack {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); text-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+    100% { transform: scale(1); }
+}
+
+.animate-front-back {
+    display: inline-block;
+    animation: moveFrontBack 3s ease-in-out infinite;
+}
+
+@keyframes moveLeftRight {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+.animate-left-right {
+    display: inline-block;
+    animation: moveLeftRight 3s ease-in-out infinite;
+}
