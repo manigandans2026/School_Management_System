@@ -1170,7 +1170,7 @@ ul {
         padding: 0 1.5rem;
     }
     .landing-nav-links {
-        display: none;
+        display: none !important;
         position: absolute;
         top: 80px;
         left: 0;
@@ -1183,7 +1183,7 @@ ul {
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
     .landing-nav-links.mobile-menu-active {
-        display: flex;
+        display: flex !important;
     }
 
     /* ---- Hamburger Visible on Mobile ---- */
@@ -1974,17 +1974,6 @@ ul {
 }
 
 @media (max-width: 768px) {
-    .landing-navbar {
-        flex-direction: column;
-        height: auto;
-        padding: 1rem 5%;
-        gap: 1rem;
-    }
-    .landing-nav-links {
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
     .landing-wrapper {
         padding-top: 140px;
     }
