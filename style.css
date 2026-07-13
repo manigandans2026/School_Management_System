@@ -1390,6 +1390,7 @@ ul {
     padding-top: 80px; /* offset for fixed header */
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 
 /* Landing Navigation Header */
@@ -1761,6 +1762,7 @@ ul {
 
 /* Feature Comparison Table */
 .comparison-table-wrapper {
+    width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     overflow-x: auto;
