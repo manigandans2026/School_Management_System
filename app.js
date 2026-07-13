@@ -3,7 +3,7 @@
 // Default Initial Mock Database
 const initialDB = {
     settings: {
-        schoolName: "Welcome to the School Management Portal",
+        schoolName: "Welcome to the Smart School Management System",
         schoolLogo: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=100&auto=format&fit=crop&q=60",
         academicYear: "2026-2027",
         adminPass: "admin123",
@@ -83,9 +83,9 @@ if (!db || !db.principal) {
     localStorage.setItem("school_db", JSON.stringify(db));
 }
 
-// Force update school name if it still has the old value
-if (db.settings && db.settings.schoolName === "Apex International School") {
-    db.settings.schoolName = "Welcome to the School Management Portal";
+// Force update school name if it still has an old value
+if (db.settings && db.settings.schoolName !== "Welcome to the Smart School Management System") {
+    db.settings.schoolName = "Welcome to the Smart School Management System";
     localStorage.setItem("school_db", JSON.stringify(db));
 }
 
@@ -108,11 +108,12 @@ document.addEventListener("DOMContentLoaded", () => {
         currentUserSessionId = cachedId;
         displayActivePortal();
     } else {
-        showLoginPanel();
+        showLandingPage();
     }
 
     // Set up form submission handlers
     document.getElementById("login-form").addEventListener("submit", handleLogin);
+    document.getElementById("plan-registration-form").addEventListener("submit", handlePlanRegistration);
     document.getElementById("teacher-form").addEventListener("submit", saveTeacher);
     document.getElementById("student-form").addEventListener("submit", saveStudent);
     document.getElementById("parent-form").addEventListener("submit", saveParent);
@@ -232,10 +233,21 @@ function handleLogout() {
     localStorage.removeItem("portal_userid");
     currentUserRole = "";
     currentUserSessionId = "";
-    showLoginPanel();
+    showLandingPage();
+}
+
+function showLandingPage() {
+    document.getElementById("landing-container").classList.remove("hidden");
+    document.getElementById("login-container").classList.add("hidden");
+    document.getElementById("admin-panel").classList.add("hidden");
+    document.getElementById("parent-panel").classList.add("hidden");
+    document.getElementById("teacher-panel").classList.add("hidden");
+    document.getElementById("student-panel").classList.add("hidden");
+    document.getElementById("principal-panel").classList.add("hidden");
 }
 
 function showLoginPanel() {
+    document.getElementById("landing-container").classList.add("hidden");
     document.getElementById("login-container").classList.remove("hidden");
     document.getElementById("admin-panel").classList.add("hidden");
     document.getElementById("parent-panel").classList.add("hidden");
@@ -243,6 +255,58 @@ function showLoginPanel() {
     document.getElementById("student-panel").classList.add("hidden");
     document.getElementById("principal-panel").classList.add("hidden");
     applySchoolSettingsToLogin();
+}
+
+function openPlanRegistrationModal(plan) {
+    document.getElementById("chosen-plan-hidden").value = plan;
+    document.getElementById("plan-modal-title").innerText = `Register for ${plan} Plan`;
+    document.getElementById("plan-registration-form").reset();
+    document.getElementById("plan-registration-form").classList.remove("hidden");
+    document.getElementById("plan-registration-success").classList.add("hidden");
+    
+    // Hide message field for Basic/Standard, show for Premium/Contact
+    const msgGroup = document.getElementById("reg-message-group");
+    if (plan === "Premium") {
+        msgGroup.classList.remove("hidden");
+        document.getElementById("reg-submit-btn").innerText = "Submit Sales Request";
+    } else {
+        msgGroup.classList.add("hidden");
+        document.getElementById("reg-submit-btn").innerText = "Register Now";
+    }
+    
+    document.getElementById("plan-registration-modal").classList.remove("hidden");
+}
+
+function closePlanRegistrationModal() {
+    document.getElementById("plan-registration-modal").classList.add("hidden");
+}
+
+function handlePlanRegistration(e) {
+    e.preventDefault();
+    const plan = document.getElementById("chosen-plan-hidden").value;
+    const schoolName = document.getElementById("reg-school-name").value.trim();
+    const contactName = document.getElementById("reg-contact-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const phone = document.getElementById("reg-phone").value.trim();
+    const message = document.getElementById("reg-message").value.trim();
+    
+    // Save to database registrations
+    db.registrations.unshift({
+        name: `${schoolName} (${contactName})`,
+        role: `Plan: ${plan}`,
+        date: new Date().toISOString().split("T")[0]
+    });
+    saveDB();
+    
+    // Show success view
+    document.getElementById("success-plan-name").innerText = plan;
+    document.getElementById("plan-registration-form").classList.add("hidden");
+    document.getElementById("plan-registration-success").classList.remove("hidden");
+    
+    // If admin is active, render recent registrations
+    if (currentUserRole === "admin") {
+        renderAdminDashboard();
+    }
 }
 
 function applySchoolSettingsToLogin() {
@@ -281,6 +345,7 @@ function displayActivePortal() {
     applySchoolSettingsToLogin();
     
     // Hide all panels
+    document.getElementById("landing-container").classList.add("hidden");
     document.getElementById("login-container").classList.add("hidden");
     document.getElementById("admin-panel").classList.add("hidden");
     document.getElementById("parent-panel").classList.add("hidden");

@@ -15,12 +15,304 @@
 </head>
 <body>
 
+    <!-- ==================== LANDING & PRICING CONTAINER ==================== -->
+    <div id="landing-container" class="landing-wrapper">
+        <!-- Navigation Bar -->
+        <header class="landing-navbar">
+            <div class="logo-container">
+                <img src="logo.png" alt="ZENSCHOOL Logo" class="logo-img">
+            </div>
+            <nav class="landing-nav-links">
+                <a href="#landing-container" class="active">Home</a>
+                <a href="#features-section">Features</a>
+                <a href="#pricing-section">Pricing</a>
+                <a href="#faq-section">About Us</a>
+                <a href="#faq-section">Contact Us</a>
+                <button class="btn btn-primary" onclick="showLoginPanel()">Login</button>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <span class="badge-pricing-title">Pricing</span>
+            <h1>CHOOSE THE PERFECT PLAN FOR <span class="highlight-blue">YOUR SCHOOL</span></h1>
+            <p>Simple, transparent pricing with all the features you need to manage your school efficiently.</p>
+        </section>
+
+        <!-- Pricing Cards Section -->
+        <section id="pricing-section" class="landing-section">
+            <div class="pricing-grid">
+                <!-- Basic Plan -->
+                <div class="glass-card pricing-card basic">
+                    <div class="pricing-card-header">
+                        <span class="pricing-plan-badge">Basic Plan</span>
+                        <i class="fa-solid fa-graduation-cap pricing-plan-icon"></i>
+                        <div class="pricing-price">₹1,999<span class="pricing-period"> / Month</span></div>
+                        <span class="student-limit-badge">Up to 300 Students</span>
+                    </div>
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Admin Portal</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Teacher Portal</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Student Portal</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Parent Portal</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Attendance Management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Homework Management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> School Announcements</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Basic Dashboard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Email Support</li>
+                    </ul>
+                    <button class="btn pricing-action-btn" onclick="openPlanRegistrationModal('Basic')">Choose Basic</button>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="glass-card pricing-card standard">
+                    <div class="popular-banner"><i class="fa-solid fa-star"></i> Most Popular</div>
+                    <div class="pricing-card-header">
+                        <span class="pricing-plan-badge">Standard Plan</span>
+                        <i class="fa-solid fa-star pricing-plan-icon"></i>
+                        <div class="pricing-price">₹4,999<span class="pricing-period"> / Month</span></div>
+                        <span class="student-limit-badge">Up to 1000 Students</span>
+                    </div>
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Everything in Basic</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Principal Portal</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Fee Management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Exam Results</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Secure Messaging</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Timetable Management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Reports & Analytics</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Study Materials</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Assignment Management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Priority Support</li>
+                    </ul>
+                    <button class="btn pricing-action-btn" onclick="openPlanRegistrationModal('Standard')">Choose Standard</button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="glass-card pricing-card premium">
+                    <div class="pricing-card-header">
+                        <span class="pricing-plan-badge">Premium Plan</span>
+                        <i class="fa-solid fa-crown pricing-plan-icon"></i>
+                        <div class="pricing-price">Contact Us</div>
+                        <span class="student-limit-badge">Unlimited Students</span>
+                    </div>
+                    <ul class="pricing-features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Everything in Standard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Multi-Branch School Support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Online Fee Payment</li>
+                        <li><i class="fa-solid fa-circle-check"></i> AI Analytics Dashboard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> SMS & Email Notifications</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Custom School Branding</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Cloud Backup & Restore</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Advanced Reports</li>
+                        <li><i class="fa-solid fa-circle-check"></i> API Integration</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Mobile App Support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 24/7 Premium Support</li>
+                    </ul>
+                    <button class="btn pricing-action-btn" onclick="openPlanRegistrationModal('Premium')">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Comparison Table Section -->
+        <section id="features-section" class="landing-section">
+            <div class="section-header">
+                <h2>FEATURE COMPARISON</h2>
+            </div>
+            <div class="comparison-table-wrapper glass-card">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th class="header-basic">Basic</th>
+                            <th class="header-standard">Standard</th>
+                            <th class="header-premium">Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="feature-category-name">Admin Portal</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Teacher Portal</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Student Portal</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Parent Portal</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Principal Portal</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Attendance</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Homework</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Assignments</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Study Materials</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Messaging</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Timetable</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Exam Results</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Fee Management</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Reports</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-check"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Online Fee Payment</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">SMS & Email Alerts</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">AI Analytics</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Multi-Branch Support</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">Cloud Backup</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-category-name">24/7 Support</td>
+                            <td class="basic-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="standard-val"><i class="fa-solid fa-circle-xmark" style="color:var(--accent-red)"></i></td>
+                            <td class="premium-val"><i class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq-section" class="landing-section">
+            <div class="section-header">
+                <h2>FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <div class="faq-icon-box"><i class="fa-solid fa-question"></i></div>
+                    <div>
+                        <h4 class="faq-question">Can I upgrade my plan later?</h4>
+                        <p class="faq-answer">Yes, you can upgrade your plan or change features at any time dynamically.</p>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-icon-box"><i class="fa-solid fa-question"></i></div>
+                    <div>
+                        <h4 class="faq-question">Is there a student limit?</h4>
+                        <p class="faq-answer">Yes. Basic supports up to 300 students, Standard up to 1000 students, and Premium supports unlimited students.</p>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-icon-box"><i class="fa-solid fa-question"></i></div>
+                    <div>
+                        <h4 class="faq-question">Do all plans include support?</h4>
+                        <p class="faq-answer">Yes. Basic includes email support, Standard includes priority support, and Premium includes 24/7 premium support.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Solution Banner -->
+            <div class="custom-solution-banner">
+                <div>
+                    <h3>Need a custom solution for your school?</h3>
+                    <p>Contact our support team to get a tailormade school configuration.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openPlanRegistrationModal('Premium')">Contact Us</button>
+            </div>
+        </section>
+
+        <!-- Landing Footer -->
+        <footer class="landing-footer">
+            <div class="footer-left">
+                <img src="logo.png" alt="ZENSCHOOL Logo" class="footer-logo-img">
+                <span>Designed & Powered by <strong>Zen4Tech Solutions</strong></span>
+            </div>
+            <div class="footer-right">
+                <div class="footer-contact-item"><i class="fa-solid fa-phone"></i> +91 98765 43210</div>
+                <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i> info@zenschool.com</div>
+            </div>
+        </footer>
+    </div>
+
     <!-- ==================== LOGIN CONTAINER ==================== -->
-    <div id="login-container" class="login-wrapper">
+    <div id="login-container" class="login-wrapper hidden">
         <div class="login-card">
             <div class="login-header">
-                <div class="logo-area">
-                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <div class="login-logo-container">
+                    <img src="logo.png" alt="ZENSCHOOL Logo" class="login-logo-img">
                 </div>
                 <h2 id="login-school-name">School Management System</h2>
                 <p>Select your portal role and sign in.</p>
@@ -49,6 +341,7 @@
                 <button type="submit" class="btn btn-primary btn-block">Sign In</button>
             </form>
             <div class="login-footer">
+                <div class="back-to-home-link" onclick="showLandingPage()"><i class="fa-solid fa-arrow-left"></i> Back to Home</div>
             </div>
         </div>
     </div>
@@ -951,6 +1244,47 @@
                     <button type="submit" class="btn btn-primary">Create Assignment</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- 8. Plan Registration Modal -->
+    <div id="plan-registration-modal" class="modal hidden">
+        <div class="modal-content glass-card max-w-md">
+            <span class="close-btn" onclick="closePlanRegistrationModal()">&times;</span>
+            <h3 id="plan-modal-title">Register for Plan</h3>
+            <form id="plan-registration-form">
+                <input type="hidden" id="chosen-plan-hidden">
+                <div class="input-group">
+                    <label for="reg-school-name"><i class="fa-solid fa-school"></i> School Name</label>
+                    <input type="text" id="reg-school-name" placeholder="E.g. Apex High School" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-contact-name"><i class="fa-solid fa-user"></i> Contact Name</label>
+                    <input type="text" id="reg-contact-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="reg-email" placeholder="contact@school.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="reg-phone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group" id="reg-message-group">
+                    <label for="reg-message"><i class="fa-solid fa-comment"></i> Message / Requirements</label>
+                    <textarea id="reg-message" rows="3" placeholder="Tell us about your school needs..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closePlanRegistrationModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="reg-submit-btn">Submit Request</button>
+                </div>
+            </form>
+            <div id="plan-registration-success" class="plan-success-box hidden">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Registration Successful!</h3>
+                <p>Thank you for choosing <strong id="success-plan-name">Standard</strong> plan. Our onboarding team will contact you shortly via email and phone to set up your ZenSchool instance.</p>
+                <button type="button" class="btn btn-primary btn-block margin-top-lg" onclick="closePlanRegistrationModal()">Close</button>
+            </div>
         </div>
     </div>
 
