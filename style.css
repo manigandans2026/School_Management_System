@@ -195,6 +195,11 @@ ul {
     transition: var(--transition-smooth);
 }
 
+.input-group select option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
 .input-group input:focus, 
 .input-group select:focus, 
 .input-group textarea:focus {
