@@ -1768,3 +1768,11 @@ function submitPrincipalChat(e) {
         renderPrincipalMessages();
     }
 }
+
+// ==================== LANDING PAGE FUNCTIONS ====================
+function toggleLandingMenu() {
+    const navLinks = document.getElementById('landing-nav-links');
+    if (navLinks) {
+        navLinks.classList.toggle('mobile-menu-active');
+    }
+}
