@@ -21,6 +21,7 @@ app.use(express.json({ limit: '50mb' })); // support large payloads for DB sync
 app.use(express.static(frontendPath)); // Serve static files from frontend folder
 
 // MongoDB Connection
+console.log('Connecting to:', MONGODB_URI.replace(/\/\/.*@/, '//****@'));
 mongoose.connect(MONGODB_URI)
   .then(() => console.log('Successfully connected to MongoDB.'))
   .catch(err => {
