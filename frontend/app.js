@@ -78,7 +78,7 @@ const initialDB = {
 
 // Set this to your Render backend URL (e.g. "https://your-backend.onrender.com") when deploying.
 // Leave as empty string for local development or if serving frontend from Express backend directly.
-const API_BASE_URL = ""; 
+const API_BASE_URL = "https://zenschool-backend.onrender.com"; 
 
 let db = null;
 
