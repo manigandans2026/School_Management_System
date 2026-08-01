@@ -484,6 +484,7 @@ ul {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-width: 0; /* Prevents wide tables from expanding the content area width */
 }
 
 /* Top Navigation */
