@@ -80,42 +80,59 @@ const initialDB = {
 // Leave as empty string for local development or if serving frontend from Express backend directly.
 const API_BASE_URL = "https://zenschool-backend.onrender.com"; 
 
-let db = null;
+// Initialize db immediately with initialDB so logins work out-of-the-box even if server is offline or slow
+let db = initialDB;
 
 async function loadDBFromServer() {
     try {
-        const response = await fetch(`${API_BASE_URL}/api/db`);
-        db = await response.json();
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500); // 3.5s timeout for remote backend
         
-        // Setup initial view after db loads
-        const cachedRole = localStorage.getItem("portal_role");
-        const cachedId = localStorage.getItem("portal_userid");
-        if (cachedRole && cachedId) {
-            currentUserRole = cachedRole;
-            currentUserSessionId = cachedId;
-            displayActivePortal();
+        const response = await fetch(`${API_BASE_URL}/api/db`, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+            const data = await response.json();
+            if (data && data.settings && data.principal) {
+                db = data;
+                localStorage.setItem("school_db", JSON.stringify(db));
+            }
         } else {
-            showLandingPage();
+            console.warn(`Backend server returned HTTP ${response.status}. Using local mock database.`);
+            loadLocalDB();
         }
     } catch (error) {
-        console.error("Failed to load database from MongoDB server:", error);
-        // Fallback to localStorage if server is offline
-        db = JSON.parse(localStorage.getItem("school_db"));
-        if (!db || !db.principal || db.principal.pass !== "principal23") {
-            db = initialDB;
-            localStorage.setItem("school_db", JSON.stringify(db));
-        }
-        
-        const cachedRole = localStorage.getItem("portal_role");
-        const cachedId = localStorage.getItem("portal_userid");
-        if (cachedRole && cachedId) {
-            currentUserRole = cachedRole;
-            currentUserSessionId = cachedId;
-            displayActivePortal();
-        } else {
-            showLandingPage();
-        }
+        console.warn("Could not reach MongoDB server, using local/mock database fallback:", error.message || error);
+        loadLocalDB();
     }
+    
+    // Setup initial session view after db initializes
+    const cachedRole = localStorage.getItem("portal_role");
+    const cachedId = localStorage.getItem("portal_userid");
+    if (cachedRole && cachedId) {
+        currentUserRole = cachedRole;
+        currentUserSessionId = cachedId;
+        displayActivePortal();
+    } else {
+        showLandingPage();
+    }
+}
+
+function loadLocalDB() {
+    try {
+        const cached = localStorage.getItem("school_db");
+        if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.settings && parsed.principal) {
+                db = parsed;
+                return;
+            }
+        }
+    } catch (e) {
+        console.error("Error reading cached local DB", e);
+    }
+    db = initialDB;
+    localStorage.setItem("school_db", JSON.stringify(db));
 }
 
 
@@ -214,39 +231,98 @@ function closeAllSidebars() {
 
 // ==================== AUTHENTICATION ====================
 function handleLogin(e) {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
+    
+    // Ensure DB is available
+    if (!db || !db.settings) {
+        loadLocalDB();
+    }
+
     const role = document.getElementById("login-role").value;
-    const user = document.getElementById("username").value.trim();
+    const userRaw = document.getElementById("username").value.trim();
+    const userLower = userRaw.toLowerCase();
     const pass = document.getElementById("password").value;
     const errorEl = document.getElementById("login-error-msg");
 
     let authenticated = false;
+    let actualSessionId = userRaw;
 
     if (role === "admin") {
-        if (user === "admin" && pass === db.settings.adminPass) authenticated = true;
+        const expectedPass = (db.settings && db.settings.adminPass) ? db.settings.adminPass : "admin123";
+        if ((userLower === "admin" || userLower === "admin@apex.edu") && pass === expectedPass) {
+            authenticated = true;
+            actualSessionId = "admin";
+        }
     } else if (role === "principal") {
-        if (user === "principal" && pass === db.principal.pass) authenticated = true;
+        const principalEmail = (db.principal && db.principal.email) ? db.principal.email.toLowerCase() : "principal@apex.edu";
+        const expectedPass = (db.principal && db.principal.pass) ? db.principal.pass : "principal23";
+        if ((userLower === "principal" || userLower === principalEmail) && pass === expectedPass) {
+            authenticated = true;
+            actualSessionId = "principal";
+        }
     } else if (role === "teacher") {
-        const teacher = db.teachers.find(t => t.id === user && t.pass === pass && t.active);
-        if (teacher) authenticated = true;
+        const teachers = db.teachers || [];
+        const teacher = teachers.find(t => 
+            (t.id.toLowerCase() === userLower || (t.email && t.email.toLowerCase() === userLower)) &&
+            (t.pass || "123") === pass &&
+            (t.active !== false)
+        );
+        if (teacher) {
+            authenticated = true;
+            actualSessionId = teacher.id;
+        }
     } else if (role === "student") {
-        const student = db.students.find(s => s.id === user && (s.pass || "123") === pass);
-        if (student) authenticated = true;
+        const students = db.students || [];
+        const student = students.find(s => 
+            (s.id.toLowerCase() === userLower || (s.email && s.email.toLowerCase() === userLower)) &&
+            (s.pass || "123") === pass
+        );
+        if (student) {
+            authenticated = true;
+            actualSessionId = student.id;
+        }
     } else if (role === "parent") {
-        const parent = db.parents.find(p => p.id === user && p.pass === pass);
-        if (parent) authenticated = true;
+        const parents = db.parents || [];
+        const parent = parents.find(p => 
+            (p.id.toLowerCase() === userLower || (p.email && p.email.toLowerCase() === userLower)) &&
+            (p.pass || "123") === pass
+        );
+        if (parent) {
+            authenticated = true;
+            actualSessionId = parent.id;
+        }
     }
 
     if (authenticated) {
-        errorEl.style.display = "none";
+        if (errorEl) errorEl.style.display = "none";
         currentUserRole = role;
-        currentUserSessionId = user;
+        currentUserSessionId = actualSessionId;
         localStorage.setItem("portal_role", role);
-        localStorage.setItem("portal_userid", user);
+        localStorage.setItem("portal_userid", actualSessionId);
         displayActivePortal();
     } else {
-        errorEl.style.display = "block";
+        if (errorEl) errorEl.style.display = "block";
     }
+}
+
+// Quick Login Helper for Demo Buttons
+function quickFillAndLogin(role, user, pass) {
+    const roleSelect = document.getElementById("login-role");
+    const userInput = document.getElementById("username");
+    const passInput = document.getElementById("password");
+    if (roleSelect) roleSelect.value = role;
+    if (userInput) userInput.value = user;
+    if (passInput) passInput.value = pass;
+    
+    // Switch view to login container if on landing page
+    const landing = document.getElementById("landing-page");
+    const loginContainer = document.getElementById("login-container");
+    if (landing && loginContainer) {
+        landing.classList.add("hidden");
+        loginContainer.classList.remove("hidden");
+    }
+    
+    handleLogin({ preventDefault: () => {} });
 }
 
 function handleLogout() {

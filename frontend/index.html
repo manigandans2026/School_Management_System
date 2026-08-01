@@ -389,6 +389,16 @@
                 <div class="error-msg" id="login-error-msg">Invalid credentials or ID for selected role.</div>
                 <button type="submit" class="btn btn-primary btn-block">Sign In</button>
             </form>
+            <div class="demo-logins-box" style="margin-top: 15px; padding: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); text-align: center;">
+                <p style="font-size: 0.8rem; margin-bottom: 8px; color: #a0aec0;"><strong>Quick 1-Click Demo Login:</strong></p>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="quickFillAndLogin('admin','admin','admin123')" style="font-size:0.75rem; padding: 4px 8px;">Admin</button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="quickFillAndLogin('principal','principal','principal23')" style="font-size:0.75rem; padding: 4px 8px;">Principal</button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="quickFillAndLogin('teacher','T101','123')" style="font-size:0.75rem; padding: 4px 8px;">Teacher (T101)</button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="quickFillAndLogin('student','S201','123')" style="font-size:0.75rem; padding: 4px 8px;">Student (S201)</button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="quickFillAndLogin('parent','P301','123')" style="font-size:0.75rem; padding: 4px 8px;">Parent (P301)</button>
+                </div>
+            </div>
             <div class="login-footer">
                 <div class="back-to-home-link" onclick="showLandingPage()"><i class="fa-solid fa-arrow-left"></i> Back to Home</div>
             </div>
